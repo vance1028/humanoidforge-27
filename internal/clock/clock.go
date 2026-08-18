@@ -2,16 +2,6 @@ package clock
 
 import "time"
 
-var processNow = func() time.Time { return time.Now().UTC() }
-
-func Now() time.Time { return processNow() }
-
-func Override(next func() time.Time) {
-	if next != nil {
-		processNow = next
-	}
-}
-
 type Clock interface{ Now() time.Time }
 
 type Real struct{}

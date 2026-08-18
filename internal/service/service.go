@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	platformclock "personal-robot-control/internal/clock"
 	"personal-robot-control/internal/domain"
 	"personal-robot-control/internal/repository"
 )
@@ -19,13 +18,12 @@ type Service struct {
 }
 
 func New(repo repository.Repository) *Service {
-	return &Service{repo: repo, now: platformclock.Now}
+	return &Service{repo: repo, now: func() time.Time { return time.Now().UTC() }}
 }
 
 func (s *Service) WithClock(clock Clock) *Service {
 	if clock != nil {
-		platformclock.Override(clock)
-		s.now = platformclock.Now
+		s.now = clock
 	}
 	return s
 }
